@@ -31,7 +31,7 @@ Avocrypto é uma demonstração estática para consultar preços e movimentaçõ
 Avocrypto/
 ├── .github/
 │   └── workflows/
-│   └── pages.yml
+│       └── pages.yml
 ├── js/
 │   ├── api/
 │   │   ├── coingecko.js
