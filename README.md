@@ -52,6 +52,8 @@ Avocrypto/
 │   ├── auth-redesign.css
 │   ├── dashboard.css
 │   └── dashboard-redesign.css
+├── tests/
+│   └── coingecko.test.mjs
 ├── .gitignore
 ├── index.html
 └── README.md
@@ -83,6 +85,17 @@ Também é possível usar a extensão Live Server no VS Code. Acesse a URL local
 - `js/ui/animations.js` contém as animações existentes do projeto.
 - Os arquivos foram realocados e renomeados sem converter os scripts para módulos nem reescrever sua lógica.
 - `styles/tokens.css` centraliza tokens e temas; `styles/base.css` contém estilos comuns; `styles/auth-redesign.css` e `styles/dashboard-redesign.css` são folhas autônomas das páginas. `styles/auth.css` e `styles/dashboard.css` permanecem no repositório, mas não são carregadas.
+
+## Verificações automatizadas
+
+A suíte focada nas consultas CoinGecko requer Node.js 22 ou superior. Execute no diretório do repositório:
+
+```bash
+node --check js/api/coingecko.js
+node --test tests/coingecko.test.mjs
+```
+
+O workflow `.github/workflows/tests.yml` executa as mesmas verificações em pull requests e em pushes para `main`. Os testes usam respostas simuladas e um DOM mínimo para validar os fluxos CoinGecko; não são testes de navegador nem verificam a disponibilidade atual da API pública.
 
 ## Limitações conhecidas
 
@@ -136,7 +149,7 @@ Crie um perfil `.agent.md` em `.github/agents/` com `name`, `description`, `targ
 
 ### Limitações
 
-Os perfis descrevem papéis; não fornecem por si só agentes em execução, execução em segundo plano ou garantia de aprovação humana. Subagentes do VS Code Local precisam da ferramenta de delegação habilitada pelo ambiente. Este projeto é uma aplicação estática e não possui manifesto de dependências, scripts de build, lint ou testes automatizados; agentes não devem inventar essas validações. Testes em navegador, análise de dependências ou outras verificações só podem ser declarados quando ferramentas apropriadas estiverem disponíveis e forem realmente usadas. Agentes para VS Code não devem ser tratados como um pipeline de CI nem como prova de que a aplicação está segura.
+Os perfis descrevem papéis; não fornecem por si só agentes em execução, execução em segundo plano ou garantia de aprovação humana. Subagentes do VS Code Local precisam da ferramenta de delegação habilitada pelo ambiente. Este projeto é uma aplicação estática e não possui manifesto de dependências, scripts de build ou lint geral. A branch inclui uma suíte focada de testes Node.js 22 para as consultas CoinGecko, executada pelo workflow `tests.yml`; ela não cobre toda a aplicação nem substitui testes de navegador ou integração com APIs externas. Testes de navegador, análise de dependências ou outras verificações só podem ser declarados quando ferramentas apropriadas estiverem disponíveis e forem realmente usadas. Agentes para VS Code não devem ser tratados como um pipeline de CI nem como prova de que a aplicação está segura.
 
 Documentação oficial consultada:
 
